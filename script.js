@@ -31,12 +31,7 @@ var promptIdeas = {
         "a place you want to go . . ."
     ],
     "???": [
-        "what you would tell yourself a year ago . . .",
-        "three things you want to remember about today . . .",
-        "a question you want answered . . .",
-        "the strangest thing that happened lately . . .",
-        "a rule you would add to the world . . .",
-        "what your perfect day would look like . . ."
+        "What's on your mind? Click here and start typing . . ."
     ]
 };
 
