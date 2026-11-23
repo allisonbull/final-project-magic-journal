@@ -107,4 +107,4 @@ forgetButton.addEventListener("click", function () {
     pages[0].innerHTML = "";
     pages[1].innerHTML = "";
     localStorage.removeItem("magicJournalEntry");
-});
+}); 
