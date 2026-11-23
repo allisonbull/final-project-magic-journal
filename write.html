@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Magic Journal - Write</title>
+
+<!-- Adobe Fonts: replace YOUR-KIT-ID with the kit ID from fonts.adobe.com (Adobe Jenson Pro) -->
+<link rel="stylesheet" href="https://use.typekit.net/YOUR-KIT-ID.css">
+<!-- Google Fonts: Actor (used for the "v" arrow) -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Actor&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+<div class="journal">
+
+    <main class="entry">
+
+        <!-- Left page: prompt dropdown + writing space -->
+        <section class="left-page">
+            <details class="prompt-dropdown">
+                <summary class="prompt-bar">
+                    <span class="prompt-label">Select a prompt . . .</span>
+                    <span class="prompt-arrow">v</span>
+                </summary>
+                <ul class="prompt-menu">
+                    <li><button class="prompt-option">Free response</button></li>
+                    <li><button class="prompt-option">Tell journal . . .</button></li>
+                    <li><button class="prompt-option">write a poem about . . .</button></li>
+                    <li><button class="prompt-option prompt-option-random">???</button></li>
+                </ul>
+            </details>
+
+            <div class="entry-text left-text" contenteditable="true" data-placeholder="What's on your mind? Click here and start typing . . ."></div>
+        </section>
+
+        <!-- Right page: more writing space -->
+        <section class="right-page">
+            <div class="entry-text right-text" contenteditable="true" data-placeholder="Keep writing here . . ."></div>
+
+            <!-- Format, save, and forget buttons -->
+            <div class="entry-tools">
+                <div class="tool-row">
+                    <button class="tool-button format-button bold-button">B</button>
+                    <button class="tool-button format-button italic-button">I</button>
+                    <button class="tool-button format-button underline-button">U</button>
+                    <button class="tool-button format-button bullet-button">&bull;</button>
+                </div>
+                <div class="tool-row save-row">
+                    <button class="tool-button save-button">Save</button>
+                    <div class="forget-wrap">
+                        <button class="tool-button forget-button">Forget</button>
+                        <p class="sticky-note">Sometimes it&rsquo;s therapeutic and healing to write things down, get them off of your chest, and release them into the universe.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Colored tabs on the edge of the journal -->
+    <nav class="tabs">
+        <ul class="tabs-list">
+            <li><a class="tab tab-home" href="home.html">home</a></li>
+            <li><a class="tab tab-write" href="write.html">write</a></li>
+            <li><a class="tab tab-ask" href="ask.html">ask</a></li>
+            <li><a class="tab tab-study" href="study.html">study</a></li>
+            <li><a class="tab tab-about" href="about.html">about</a></li>
+        </ul>
+    </nav>
+
+    <!-- Decorative stickers -->
+    <aside>
+        <button class="random-button dice-button"><img class="dice-image" src="images/dice.png" alt="Random prompt"></button>
+        <img class="sticker lps-monkey" src="images/lps-monkey.png" alt="">
+        <img class="sticker now-you-suck" src="images/now-you-suck.png" alt="">
+        <img class="sticker fiona" src="images/fiona.png" alt="">
+        <img class="sticker haha" src="images/haha.png" alt="">
+        <img class="sticker yellow-smiley" src="images/yellow-smiley.png" alt="">
+        <img class="sticker strawberry-fields" src="images/strawberry-fields.png" alt="">
+        <img class="sticker apple-sticker" src="images/apple-sticker.png" alt="">
+    </aside>
+
+</div>
+
+<script src="editor.js"></script>
+<script src="script.js"></script>
+</body>
+
+</html>
