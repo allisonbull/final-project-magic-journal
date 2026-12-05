@@ -53,10 +53,28 @@ function choosePrompt(text) {
     showRandomIdea(text);
 }
 
-// Pick any one of the dropdown options at random
-function chooseRandomPrompt() {
-    var number = Math.floor(Math.random() * options.length);
-    choosePrompt(options[number].textContent);
+// How a prompt starts when the dice shows a full prompt by itself
+var promptStarts = {
+    "Tell journal . . .": "Tell journal ",
+    "write a poem about . . .": "Write a poem about "
+};
+
+// The dice only changes the idea in the writing box. The dropdown stays as it is.
+function rollDice() {
+    var current = label.textContent;
+    var ideas = promptIdeas[current];
+
+    if (ideas && ideas.length > 1) {
+        // A prompt is picked: show a new idea for that same prompt
+        showRandomIdea(current);
+    } else {
+        // Nothing picked yet (or Free response / ???): show a full random prompt
+        var names = Object.keys(promptStarts);
+        var name = names[Math.floor(Math.random() * names.length)];
+        var list = promptIdeas[name];
+        var idea = list[Math.floor(Math.random() * list.length)];
+        firstPage.setAttribute("data-placeholder", promptStarts[name] + idea);
+    }
 }
 
 options.forEach(function (option) {
@@ -65,8 +83,8 @@ options.forEach(function (option) {
     });
 });
 
-// The dice picks a random prompt
-document.querySelector(".dice-button").addEventListener("click", chooseRandomPrompt);
+// The dice shows a random idea in the writing box
+document.querySelector(".dice-button").addEventListener("click", rollDice);
 
 
 // ---------- Save and Forget ----------
@@ -102,9 +120,39 @@ saveButton.addEventListener("click", function () {
     }, 1500);
 });
 
-// Forget: deletes the entry for good
-forgetButton.addEventListener("click", function () {
+// Empties both pages and the saved copy
+function clearEntry() {
     pages[0].innerHTML = "";
     pages[1].innerHTML = "";
     localStorage.removeItem("magicJournalEntry");
-}); 
+}
+
+var isReleasing = false;
+
+// Forget: deletes the entry for good
+forgetButton.addEventListener("click", function () {
+    var hasText = pages[0].textContent.trim() !== "" || pages[1].textContent.trim() !== "";
+
+    // Writing done under the ??? prompt gets a special goodbye animation
+    if (label.textContent === "???" && hasText) {
+        if (isReleasing) {
+            return;
+        }
+        isReleasing = true;
+
+        pages.forEach(function (page) {
+            page.classList.add("releasing");
+        });
+
+        // After the 2 second animation, clear everything
+        setTimeout(function () {
+            clearEntry();
+            pages.forEach(function (page) {
+                page.classList.remove("releasing");
+            });
+            isReleasing = false;
+        }, 2000);
+    } else {
+        clearEntry();
+    }
+});

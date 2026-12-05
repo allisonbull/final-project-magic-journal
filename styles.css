@@ -76,7 +76,7 @@ body {
 }
 
 .contents-list {
-    margin: 0;
+    margin: 5.96vh 0 0 0;
     padding: 0;
     list-style: none;
 }
@@ -1235,7 +1235,7 @@ body {
 
 .notes-text {
     width: 52.05vh;
-    height: 14.26vh;
+    height: 18.17vh;
     margin-top: 0.2vh;
 }
 
@@ -1335,7 +1335,7 @@ body {
 
 .kitten {
     left: 36.76%;
-    top: 64.45%;
+    top: 68.36%;
     width: 11.78%;
 }
 
@@ -1372,7 +1372,7 @@ body {
 
 .crayons {
     left: 6.14%;
-    top: 66.11%;
+    top: 70.02%;
     width: 13.2%;
     transform: rotate(-12.44deg);
 }
@@ -1388,4 +1388,28 @@ body {
     top: 5.24%;
     width: 9.4%;
     transform: rotate(-3.24deg);
+}
+
+/* =====================================================
+   FORGET ANIMATION (write page, ??? prompt)
+   The writing slowly spreads out, glows, and fades away.
+   ===================================================== */
+.entry-text.releasing {
+    animation: release 2s ease-in forwards;
+}
+
+@keyframes release {
+    0% {
+        color: #948158;
+        letter-spacing: 0;
+        text-shadow: 0 0 0 #E2CB8F00;
+    }
+    40% {
+        text-shadow: 0 0 1.5vh #E2CB8F;
+    }
+    100% {
+        color: #94815800;
+        letter-spacing: 1.2vh;
+        text-shadow: 0 -2vh 3vh #E2CB8F00;
+    }
 }

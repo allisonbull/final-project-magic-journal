@@ -3,6 +3,47 @@
 // (bold / italic / underline / bullets are in editor.js)
 // =====================================================
 
+// ---------- Sound ----------
+var audioContext = null;
+
+// Gets the sound ready. This has to happen after a click, because
+// browsers don't allow sound until the person has clicked something.
+function prepareSound() {
+    if (audioContext === null) {
+        audioContext = new (window.AudioContext || window.webkitAudioContext)();
+    }
+    audioContext.resume();
+}
+
+// A calm little chime: four soft notes, one after another
+function playChime() {
+    if (audioContext === null) {
+        return;
+    }
+
+    var pitches = [523.25, 659.25, 783.99, 1046.5];
+
+    pitches.forEach(function (pitch, number) {
+        var start = audioContext.currentTime + number * 0.4;
+        var oscillator = audioContext.createOscillator();
+        var volume = audioContext.createGain();
+
+        oscillator.type = "sine";
+        oscillator.frequency.value = pitch;
+
+        // Fade in quickly, then slowly fade out
+        volume.gain.setValueAtTime(0.0001, start);
+        volume.gain.exponentialRampToValueAtTime(0.2, start + 0.05);
+        volume.gain.exponentialRampToValueAtTime(0.0001, start + 2);
+
+        oscillator.connect(volume);
+        volume.connect(audioContext.destination);
+        oscillator.start(start);
+        oscillator.stop(start + 2.1);
+    });
+}
+
+
 // ---------- Pomodoro timers ----------
 var timers = [];
 
@@ -38,6 +79,7 @@ function makeTimer(timerBox, minutes) {
             secondsLeft = 0;
             stopClock();
             button.textContent = "Reset";
+            playChime();
         }
 
         timeText.textContent = formatTime(secondsLeft);
@@ -72,6 +114,7 @@ function makeTimer(timerBox, minutes) {
         timers.forEach(function (other) {
             other.pause();
         });
+        prepareSound();
         endTime = Date.now() + secondsLeft * 1000;
         interval = setInterval(tick, 250);
         button.textContent = "Pause";
